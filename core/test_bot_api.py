@@ -11,7 +11,7 @@ from core.telegram_linking import issue_link_code, redeem_link_code
 class BotApiTestCase(TestCase):
     def setUp(self):
         self.client = Client()
-        self.api_key = getattr(settings, 'CRM_API_KEY', 'sarget-crm-api-secret-key-2026')
+        self.api_key = settings.CRM_API_KEY
         self.headers = {'HTTP_X_CRM_API_KEY': self.api_key}
 
         self.teacher = Teacher.objects.create(

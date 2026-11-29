@@ -31,7 +31,7 @@ def require_api_key(view_func):
     @wraps(view_func)
     def wrapper(request, *args, **kwargs):
         expected_key = getattr(settings, 'CRM_API_KEY', '')
-        if not expected_key or expected_key == 'sarget-crm-api-secret-key-2026':
+        if not expected_key:
             return JsonResponse({'ok': False, 'error': 'Bot API o‘chirilgan: CRM_API_KEY sozlanmagan'}, status=503)
 
         api_key = (
